@@ -1,0 +1,22 @@
+services:
+  rabbitmq:
+    image: rabbitmq:4.0.3-management
+    container_name: rabbitmq
+    hostname: rabbitmq          # 데이터 디렉토리가 hostname 기준이라 고정 필수
+    restart: unless-stopped
+    ports:
+      - "5672:5672"             # AMQP
+      - "15672:15672"           # Management UI
+    environment:
+      # guest 대신 이 계정이 생성됨 (guest는 만들어지지 않음, administrator 태그 자동 부여)
+      RABBITMQ_DEFAULT_USER: admin
+      RABBITMQ_DEFAULT_PASS: admin1234
+      RABBITMQ_DEFAULT_VHOST: /
+    volumes:
+      - ./volume/rabbitmq/data:/var/lib/rabbitmq
+      - ./volume/rabbitmq/log:/var/log/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
