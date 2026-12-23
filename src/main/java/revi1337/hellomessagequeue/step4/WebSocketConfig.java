@@ -1,4 +1,4 @@
-package revi1337.hellomessagequeue.step3;
+package revi1337.hellomessagequeue.step4;
 
 import org.springframework.context.annotation.Configuration;
 import org.springframework.messaging.simp.config.MessageBrokerRegistry;
